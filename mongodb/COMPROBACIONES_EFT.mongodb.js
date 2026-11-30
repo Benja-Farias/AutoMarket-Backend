@@ -1,3 +1,4 @@
+// Consultas de solo lectura 
 const data = db.getSiblingDB('automarket_fullstack');
 print('Usuarios por rol:');
 printjson(data.usuarios.aggregate([{ $group: { _id: '$rol', cantidad: { $sum: 1 } } }]).toArray());

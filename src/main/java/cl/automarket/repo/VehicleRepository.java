@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface VehicleRepository extends MongoRepository<Vehicle, String> {
     Optional<Vehicle> findByVin(String vin);
+    long countByIdSucursal(Integer idSucursal);
+    long countByIdSucursalAndEstadoInventario(Integer idSucursal, String estadoInventario);
 }
