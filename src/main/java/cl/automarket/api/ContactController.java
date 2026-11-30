@@ -9,13 +9,13 @@ import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
-@RestController @RequestMapping("/api") public class ContactController {
+@RestController @RequestMapping("/api/v1") public class ContactController {
     private final ContactRepository repo;
     public ContactController(ContactRepository repo) {
         this.repo=repo;
     }
 
-    @PostMapping({"/contacto", "/v1/contacto"}) public ResponseEntity<Map<String, Object>> send(@Valid @RequestBody Dtos.ContactInput d) {
+    @PostMapping("/contacto") public ResponseEntity<Map<String, Object>> send(@Valid @RequestBody Dtos.ContactInput d) {
         ContactMessage c=new ContactMessage();
         c.nombre=d.nombre().trim();
         c.correo=d.correo().trim();
@@ -25,7 +25,7 @@ import java.util.*;
     }
 
     @SecurityRequirement(name = "bearerAuth")
-    @GetMapping({"/admin/contactos", "/v1/admin/contactos"}) public List<Dtos.ContactView> all() {
+    @GetMapping("/admin/contactos") public List<Dtos.ContactView> all() {
         return repo.findAll().stream().map(Dtos.ContactView::from).toList();
     }
 }

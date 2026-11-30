@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping({"/api/admin/sucursales", "/api/v1/admin/sucursales"})
+@RequestMapping("/api/v1/admin/sucursales")
 @SecurityRequirement(name = "bearerAuth")
 public class SucursalController {
     private final SucursalRepository sucursales;

@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
-@RequestMapping({"/api/admin/ventas", "/api/v1/admin/ventas"})
+@RequestMapping("/api/v1/admin/ventas")
 @SecurityRequirement(name = "bearerAuth")
 public class VentaController {
     private final VentaRepository ventas;

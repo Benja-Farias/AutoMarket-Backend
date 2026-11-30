@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping({"/api/admin/vendedores", "/api/v1/admin/vendedores"})
+@RequestMapping("/api/v1/admin/vendedores")
 @SecurityRequirement(name = "bearerAuth")
 public class VendedorController {
     private final VendedorRepository vendedores;

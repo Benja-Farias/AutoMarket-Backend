@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @SecurityRequirement(name = "bearerAuth")
-@RequestMapping({"/api/clientes", "/api/v1/clientes"})
+@RequestMapping("/api/v1/clientes")
 public class CustomerController {
     private final CustomerService service;
 

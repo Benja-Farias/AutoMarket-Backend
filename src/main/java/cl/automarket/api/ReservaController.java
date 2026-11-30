@@ -12,7 +12,7 @@ import java.time.Instant;
 import java.util.List;
 
 @RestController
-@RequestMapping({"/api/admin/reservas", "/api/v1/admin/reservas"})
+@RequestMapping("/api/v1/admin/reservas")
 @SecurityRequirement(name = "bearerAuth")
 public class ReservaController {
     private final ReservaRepository reservas;

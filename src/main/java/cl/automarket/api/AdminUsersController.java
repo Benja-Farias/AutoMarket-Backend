@@ -8,7 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 
 @RestController
-@RequestMapping({"/api/admin/usuarios", "/api/v1/admin/usuarios"})
+@RequestMapping("/api/v1/admin/usuarios")
 @SecurityRequirement(name = "bearerAuth")
 public class AdminUsersController {
     private final UserRepository users;

@@ -1,4 +1,5 @@
-// Consultas de solo lectura 
+// Consultas de solo lectura para evidencias del examen. Ejecutar con mongosh.
+// No modifica ni elimina documentos.
 const data = db.getSiblingDB('automarket_fullstack');
 print('Usuarios por rol:');
 printjson(data.usuarios.aggregate([{ $group: { _id: '$rol', cantidad: { $sum: 1 } } }]).toArray());

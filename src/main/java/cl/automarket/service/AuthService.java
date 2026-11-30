@@ -82,7 +82,7 @@ public class AuthService {
         }
         UserAccount user = users.findById(session.usuarioId).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario no encontrado"));
-        sessions.delete(session); // Rotación de refresh token, invalida el anterior
+        sessions.delete(session); // Rotación de refresh token, invalida el anterior.
         return issue(user, response);
     }
 
@@ -90,7 +90,7 @@ public class AuthService {
         if (cookie != null && !cookie.isBlank()) {
             sessions.findByTokenHash(hash(cookie)).ifPresent(sessions::delete);
         }
-        // Eliminar ambas rutas de cookie para migrar sin romper sesiones antiguas
+        // Eliminar ambas rutas de cookie para migrar sin romper sesiones antiguas.
         cookie(response, "", 0, LEGACY_COOKIE_PATH);
         cookie(response, "", 0, COOKIE_PATH);
     }
@@ -111,7 +111,7 @@ public class AuthService {
         session.expiresAt = Instant.now().plusSeconds(refreshDays * 86400L);
         sessions.save(session);
 
-        // Cookies antiguas quedaban limitadas a /api/auth
+        // Cookies antiguas quedaban limitadas a /api/auth; ahora ambas rutas funcionan.
         cookie(response, "", 0, LEGACY_COOKIE_PATH);
         cookie(response, token, refreshDays * 86400L, COOKIE_PATH);
         return new Dtos.AuthResponse(jwt.create(user), Dtos.UserView.from(user));
