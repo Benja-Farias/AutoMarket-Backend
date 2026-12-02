@@ -16,12 +16,13 @@ public final class Dtos {
     public record Register(
             @NotBlank @Size(max = 100) String nombre,
             @NotBlank @Email @Size(max = 100) String correo,
-            @NotBlank @Size(min = 8) String password
+            @NotBlank @Size(min = 8) String password,
+            @NotBlank @Pattern(regexp = "\\+?[0-9 ]{8,18}", message = "Ingresa un teléfono válido") String telefono
     ) {}
 
-    public record UserView(String id, String nombre, String correo, String rol) {
+    public record UserView(String id, String nombre, String correo, String rol, String telefono) {
         public static UserView from(UserAccount user) {
-            return new UserView(user.id, user.nombre, user.email, user.rol);
+            return new UserView(user.id, user.nombre, user.email, user.rol, user.telefono);
         }
     }
 
@@ -37,6 +38,7 @@ public final class Dtos {
             @NotNull @DecimalMin("1") BigDecimal precio,
             @NotBlank String estado,
             @Pattern(regexp = "auto[123]") String imagen,
+            java.util.List<String> imagenes,
             Boolean destacado,
             @Size(max = 40) String vin,
             @Size(max = 60) String color,
@@ -56,6 +58,7 @@ public final class Dtos {
             BigDecimal precio,
             String estado,
             String imagen,
+            java.util.List<String> imagenes,
             Boolean destacado,
             String vin,
             String color,
@@ -75,6 +78,7 @@ public final class Dtos {
                     vehicle.precio,
                     vehicle.estado,
                     vehicle.imagen,
+                    vehicle.imagenes == null ? java.util.List.of() : vehicle.imagenes,
                     vehicle.destacado,
                     vehicle.vin,
                     vehicle.color,

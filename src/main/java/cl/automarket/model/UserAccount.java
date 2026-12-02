@@ -7,6 +7,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class UserAccount {
     @Id public String id;
     public String nombre;
+    public String telefono;
     @Indexed(unique = true) public String email;
     public String passwordHash;
     public String rol = "CLIENTE";

@@ -120,6 +120,12 @@ public class VehicleService {
         vehicle.precio = input.precio();
         vehicle.estado = input.estado();
         vehicle.imagen = input.imagen() == null ? "auto1" : input.imagen();
+        if (input.imagenes() != null) {
+            if (input.imagenes().size() > 5 || input.imagenes().stream().anyMatch(x -> x == null || !x.matches("/api/v1/imagenes/[0-9a-f-]{36}\\.(jpg|png|webp)"))) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Referencias de imágenes inválidas");
+            }
+            vehicle.imagenes = List.copyOf(input.imagenes());
+        }
         vehicle.destacado = Boolean.TRUE.equals(input.destacado());
 
         vehicle.vin = input.vin() == null || input.vin().isBlank()

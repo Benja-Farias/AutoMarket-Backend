@@ -55,8 +55,9 @@ public class AuthService {
         if (users.findByEmail(email).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Correo ya registrado");
         }
-        UserAccount user = users.save(new UserAccount(input.nombre().trim(), email,
-                encoder.encode(input.password()), "CLIENTE"));
+        UserAccount user = new UserAccount(input.nombre().trim(), email, encoder.encode(input.password()), "CLIENTE");
+        user.telefono = input.telefono().trim();
+        user = users.save(user);
         return issue(user, response);
     }
 
@@ -90,7 +91,6 @@ public class AuthService {
         if (cookie != null && !cookie.isBlank()) {
             sessions.findByTokenHash(hash(cookie)).ifPresent(sessions::delete);
         }
-        // Eliminar ambas rutas de cookie para migrar sin romper sesiones antiguas.
         cookie(response, "", 0, LEGACY_COOKIE_PATH);
         cookie(response, "", 0, COOKIE_PATH);
     }

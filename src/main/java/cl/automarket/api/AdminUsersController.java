@@ -17,9 +17,9 @@ public class AdminUsersController {
         this.users = users;
     }
 
-    public record UserSummary(String id, String nombre, String correo, String rol) {
+    public record UserSummary(String id, String nombre, String correo, String rol, String telefono) {
         public static UserSummary from(UserAccount u) {
-            return new UserSummary(u.id, u.nombre, u.email, u.rol);
+            return new UserSummary(u.id, u.nombre, u.email, u.rol, u.telefono);
         }
     }
 

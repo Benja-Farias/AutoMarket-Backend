@@ -39,7 +39,8 @@ public class SecurityConfig {
                                 "/api/v1/auth/login", "/api/v1/auth/register",
                                 "/api/v1/auth/refresh", "/api/v1/auth/logout"
                         ).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/vehiculos/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/vehiculos/**", "/api/v1/imagenes/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/imagenes").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/v1/contacto").permitAll()
                         .requestMatchers( "/api/v1/admin/usuarios/**", "/api/v1/admin/sucursales/**", "/api/v1/admin/vendedores/**", "/api/v1/admin/ventas/**", "/api/v1/admin/reservas/**").hasRole("ADMIN")
                         .requestMatchers( "/api/v1/clientes/**", "/api/v1/admin/**").hasRole("ADMIN")
